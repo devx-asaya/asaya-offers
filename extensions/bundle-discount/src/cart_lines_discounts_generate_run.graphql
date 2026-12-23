@@ -48,6 +48,9 @@ query CartInput($offerCollectionIds: [ID!]) {
     allowedCountries: metafield(namespace: "custom", key: "bundle_allowed_countries") {
       jsonValue
     }
+    appOfferEngine: metafield(namespace: "custom", key: "app_offer_engine") {
+      value
+    }
   }
   localization {
     country {
@@ -57,9 +60,6 @@ query CartInput($offerCollectionIds: [ID!]) {
   discount {
     discountClasses
     metafield(namespace: "bundle-offers", key: "function-configuration") {
-      jsonValue
-    }
-    appConfig: metafield(namespace: "bundle-offers", key: "function-configuration-app") {
       jsonValue
     }
   }

@@ -26,9 +26,14 @@
  *   }]
  * }
  *
- * Carts with the `_channel=mobile_app` attribute (set by the mobile app) use the same
- * JSON shape from `bundle-offers.function-configuration-app`. Without that
- * metafield, or while it holds only testMode offers, they use the web offers.
+ * App offers sit in the same JSON under "app": { "offers": [...] }, because a
+ * second metafield would put the input query over Shopify's cost limit (30).
+ * Carts with the `_channel=mobile_app` attribute (set by the mobile app) follow
+ * the custom.app_offer_engine shop metafield:
+ * - BUNDLE_APP or empty: app offers. Without app offers, or while all of them
+ *   are testMode, the web offers apply.
+ * - BUNDLE: web offers.
+ * - GWP, GWP_APP: no bundle price.
  *
  * Behavior:
  * - Highest reached tier applies once per offer; units beyond it stay full price.
@@ -76,20 +81,24 @@ export function cartLinesDiscountsGenerateRun(input) {
   if (!isCountryAllowed(input)) return noDiscounts;
 
   const isAppCart = (input.cart.channel && input.cart.channel.value) === 'mobile_app';
+  const engine =
+    (input.shop && input.shop.appOfferEngine && input.shop.appOfferEngine.value) || 'BUNDLE_APP';
+  if (isAppCart && (engine === 'GWP' || engine === 'GWP_APP')) return noDiscounts;
+
   // Offers flagged testMode only apply to carts carrying the _bundle_test=1
   // attribute — lets a live store trial an offer invisibly to customers.
   const testCart =
     (input.cart.testModeAttribute && input.cart.testModeAttribute.value) === '1';
   // While the app config holds only testMode offers, real app customers keep
   // the web offers; only test carts see the app config.
-  const appConfig = input.discount.appConfig && input.discount.appConfig.jsonValue;
+  const webConfig = input.discount.metafield && input.discount.metafield.jsonValue;
+  const appConfig = webConfig && webConfig.app;
   const useAppConfig =
     isAppCart &&
+    engine !== 'BUNDLE' &&
     appConfig &&
     (testCart || (appConfig.offers || []).some((offer) => !offer.testMode));
-  const config = useAppConfig
-    ? appConfig
-    : input.discount.metafield && input.discount.metafield.jsonValue;
+  const config = useAppConfig ? appConfig : webConfig;
   const offers = config && Array.isArray(config.offers) ? config.offers : [];
   if (offers.length === 0) return noDiscounts;
   if (!input.discount.discountClasses.includes('PRODUCT')) return noDiscounts;

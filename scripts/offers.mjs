@@ -163,7 +163,10 @@ export async function runSync({ dryRun = false } = {}) {
   const appConfig = await composeConfig(APP_OFFER_TYPE);
   // The input query takes its collection IDs from the web metafield only.
   config.offerCollectionIds = [...new Set([...config.offerCollectionIds, ...appConfig.offerCollectionIds])];
-  console.log(JSON.stringify({ web: config, app: appConfig }, null, 2));
+  // The function reads the app offers from here. The separate app metafield is
+  // still written for asaya-offers-16 and older, so that a rollback works.
+  if (appConfig.offers.length) config.app = { offers: appConfig.offers };
+  console.log(JSON.stringify(config, null, 2));
 
   const toMetafieldValue = (value) => {
     const json = JSON.stringify(value);

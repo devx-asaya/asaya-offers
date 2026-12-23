@@ -784,7 +784,7 @@ describe('gift-marker lines', () => {
 describe('app channel', () => {
   const APP_OFFER = { ...PROTOTYPE_OFFER, tiers: [{ quantity: 2, price: 599, freebieVariantIds: [] }] };
 
-  function runChannel({ channel, appOffers, testCart = false }) {
+  function runChannel({ channel, appOffers, testCart = false, engine }) {
     lineCounter = 0;
     const data = input({
       lines: [
@@ -794,7 +794,8 @@ describe('app channel', () => {
     });
     data.cart.channel = channel ? { value: channel } : null;
     data.cart.testModeAttribute = testCart ? { value: '1' } : null;
-    data.discount.appConfig = appOffers ? { jsonValue: { offers: appOffers } } : null;
+    if (appOffers) data.discount.metafield.jsonValue.app = { offers: appOffers };
+    data.shop.appOfferEngine = engine === undefined ? null : { value: engine };
     return cartLinesDiscountsGenerateRun(data);
   }
 
@@ -823,6 +824,20 @@ describe('app channel', () => {
   it('app cart gets nothing when every app offer is inactive', () => {
     const result = runChannel({ channel: 'mobile_app', appOffers: [{ ...APP_OFFER, active: false }] });
     expect(result.operations).toHaveLength(0);
+  });
+
+  it.each([
+    ['BUNDLE_APP', '450.00'],
+    ['BUNDLE', '350.00'],
+    ['GWP', null],
+    ['GWP_APP', null],
+    ['', '450.00'],
+    [undefined, '450.00'],
+  ])('app_offer_engine %s: app cart discount is %s, web cart does not change', (engine, expected) => {
+    const appCart = runChannel({ channel: 'mobile_app', appOffers: [APP_OFFER], engine });
+    if (expected === null) expect(appCart.operations).toHaveLength(0);
+    else expect(amount(appCart)).toBe(expected);
+    expect(amount(runChannel({ channel: null, appOffers: [APP_OFFER], engine }))).toBe('350.00');
   });
 });
 
