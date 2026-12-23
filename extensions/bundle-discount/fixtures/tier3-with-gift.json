@@ -1,0 +1,87 @@
+{
+  "cart": {
+    "lines": [
+      {
+        "id": "gid://shopify/CartLine/1",
+        "quantity": 1,
+        "cost": { "amountPerQuantity": { "amount": "599.00" } },
+        "merchandise": {
+          "__typename": "ProductVariant",
+          "id": "gid://shopify/ProductVariant/101",
+          "product": {
+            "id": "gid://shopify/Product/1",
+            "isGiftCard": false,
+            "inCollections": [{ "collectionId": "gid://shopify/Collection/100", "isMember": true }]
+          }
+        }
+      },
+      {
+        "id": "gid://shopify/CartLine/2",
+        "quantity": 1,
+        "cost": { "amountPerQuantity": { "amount": "599.00" } },
+        "merchandise": {
+          "__typename": "ProductVariant",
+          "id": "gid://shopify/ProductVariant/102",
+          "product": {
+            "id": "gid://shopify/Product/2",
+            "isGiftCard": false,
+            "inCollections": [{ "collectionId": "gid://shopify/Collection/100", "isMember": true }]
+          }
+        }
+      },
+      {
+        "id": "gid://shopify/CartLine/3",
+        "quantity": 1,
+        "cost": { "amountPerQuantity": { "amount": "599.00" } },
+        "merchandise": {
+          "__typename": "ProductVariant",
+          "id": "gid://shopify/ProductVariant/103",
+          "product": {
+            "id": "gid://shopify/Product/3",
+            "isGiftCard": false,
+            "inCollections": [{ "collectionId": "gid://shopify/Collection/100", "isMember": true }]
+          }
+        }
+      },
+      {
+        "id": "gid://shopify/CartLine/4",
+        "quantity": 1,
+        "cost": { "amountPerQuantity": { "amount": "199.00" } },
+        "merchandise": {
+          "__typename": "ProductVariant",
+          "id": "gid://shopify/ProductVariant/9001",
+          "product": {
+            "id": "gid://shopify/Product/90",
+            "isGiftCard": false,
+            "inCollections": [{ "collectionId": "gid://shopify/Collection/100", "isMember": false }]
+          }
+        }
+      }
+    ]
+  },
+  "shop": { "localTime": { "date": "2026-07-06" } },
+  "discount": {
+    "discountClasses": ["PRODUCT"],
+    "metafield": {
+      "jsonValue": {
+        "offerCollectionIds": ["gid://shopify/Collection/100"],
+        "offers": [
+          {
+            "handle": "prototype",
+            "title": "Buy 3 @ ₹999",
+            "active": true,
+            "scope": "collection",
+            "collectionIds": ["gid://shopify/Collection/100"],
+            "restrictedProductIds": ["gid://shopify/Product/1"],
+            "giftMessage": "FREE NLG MINI",
+            "tiers": [
+              { "quantity": 2, "price": 699, "freebieVariantIds": [] },
+              { "quantity": 3, "price": 999, "freebieVariantIds": ["gid://shopify/ProductVariant/9001"] },
+              { "quantity": 4, "price": 1399, "freebieVariantIds": ["gid://shopify/ProductVariant/9001", "gid://shopify/ProductVariant/9002"] }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

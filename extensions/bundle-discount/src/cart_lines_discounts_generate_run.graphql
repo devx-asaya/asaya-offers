@@ -1,0 +1,66 @@
+query CartInput($offerCollectionIds: [ID!]) {
+  cart {
+    testModeAttribute: attribute(key: "_bundle_test") {
+      value
+    }
+    channel: attribute(key: "_channel") {
+      value
+    }
+    deliveryGroups {
+      deliveryAddress {
+        countryCode
+      }
+    }
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+        }
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          bundleExcluded: metafield(namespace: "custom", key: "bundle_excluded") {
+            value
+          }
+          product {
+            id
+            isGiftCard
+            inCollections(ids: $offerCollectionIds) {
+              collectionId
+              isMember
+            }
+          }
+        }
+      }
+    }
+  }
+  shop {
+    localTime {
+      date
+    }
+    saleMode: metafield(namespace: "custom", key: "sale_cart_enabled") {
+      value
+    }
+    allowedCountries: metafield(namespace: "custom", key: "bundle_allowed_countries") {
+      jsonValue
+    }
+  }
+  localization {
+    country {
+      isoCode
+    }
+  }
+  discount {
+    discountClasses
+    metafield(namespace: "bundle-offers", key: "function-configuration") {
+      jsonValue
+    }
+    appConfig: metafield(namespace: "bundle-offers", key: "function-configuration-app") {
+      jsonValue
+    }
+  }
+}

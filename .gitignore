@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.shopify/
+extensions/*/generated/
+.env
+.env.*
+.env.example
+.vercel/
+.vercel

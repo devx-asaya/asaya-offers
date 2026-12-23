@@ -1,0 +1,15 @@
+{
+  "name": "asaya-offers",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "workspaces": [
+    "extensions/*"
+  ],
+  "scripts": {
+    "shopify": "shopify",
+    "dev": "shopify app dev",
+    "deploy": "shopify app deploy",
+    "test": "npm test --workspaces --if-present"
+  }
+}
